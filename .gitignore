@@ -1,0 +1,10 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+data/
+*.csv
+.DS_Store
+results/executed.ipynb

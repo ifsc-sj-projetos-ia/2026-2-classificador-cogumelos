@@ -1,0 +1,74 @@
+{
+  "dataset": "UCI Mushroom",
+  "n_linhas_limpas": 8124,
+  "split": {
+    "treino": 4874,
+    "validacao": 1625,
+    "teste": 1625
+  },
+  "alvo": "class (p=1 venenoso, e=0 comestivel)",
+  "criterio_selecao": "maior F1 da classe venenoso na validacao",
+  "modelo_escolhido": "Regressao Logistica",
+  "validacao": [
+    {
+      "modelo": "Regressao Logistica",
+      "tempo_s": 0.02,
+      "acc_treino": 1.0,
+      "acc_val": 1.0,
+      "f1_val": 1.0,
+      "recall_val": 1.0,
+      "precision_val": 1.0
+    },
+    {
+      "modelo": "Arvore de Decisao",
+      "tempo_s": 0.02,
+      "acc_treino": 1.0,
+      "acc_val": 1.0,
+      "f1_val": 1.0,
+      "recall_val": 1.0,
+      "precision_val": 1.0
+    },
+    {
+      "modelo": "KNN",
+      "tempo_s": 0.01,
+      "acc_treino": 1.0,
+      "acc_val": 1.0,
+      "f1_val": 1.0,
+      "recall_val": 1.0,
+      "precision_val": 1.0
+    },
+    {
+      "modelo": "Random Forest",
+      "tempo_s": 0.09,
+      "acc_treino": 1.0,
+      "acc_val": 1.0,
+      "f1_val": 1.0,
+      "recall_val": 1.0,
+      "precision_val": 1.0
+    },
+    {
+      "modelo": "SVM (linear)",
+      "tempo_s": 0.21,
+      "acc_treino": 1.0,
+      "acc_val": 1.0,
+      "f1_val": 1.0,
+      "recall_val": 1.0,
+      "precision_val": 1.0
+    },
+    {
+      "modelo": "Dummy (mais frequente)",
+      "tempo_s": 0.01,
+      "acc_treino": 0.5178498153467378,
+      "acc_val": 0.5181538461538462,
+      "f1_val": 0.0,
+      "recall_val": 0.0,
+      "precision_val": 0.0
+    }
+  ],
+  "teste": {
+    "accuracy": 0.9993846153846154,
+    "precision": 1.0,
+    "recall": 0.9987228607918263,
+    "f1": 0.9993610223642172
+  }
+}
