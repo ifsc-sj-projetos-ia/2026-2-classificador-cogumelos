@@ -15,7 +15,6 @@ Classificação binária: prever se um cogumelo é **comestível** (`e`) ou **ve
 
 **Links**
 - Notebook no Colab: https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing
-- Roteiro da apresentação: [`apresentacao.md`](apresentacao.md)
 - Relatório: [`relatorio.md`](relatorio.md)
 
 ## Dataset
@@ -91,7 +90,6 @@ jupyter notebook notebooks/01_mushroom_classifier.ipynb
 ├── notebooks/01_mushroom_classifier.ipynb
 ├── results/          # figuras + metrics.json
 ├── scripts/
-├── apresentacao.md   # roteiro 10-15 min
 ├── relatorio.md
 ├── requirements.txt
 ├── LICENSE
