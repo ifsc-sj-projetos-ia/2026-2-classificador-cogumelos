@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Classificador de Cogumelos — ICD</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2332; --tx:#e8eef7; --mute:#9bb0c7; --acc:#3d9cf0; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--tx);
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+  .deck { height:100%; }
+  .slide { display:none; height:100%; padding:48px 64px; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  h1 { font-size:2.4rem; margin:0 0 12px; }
+  h2 { font-size:1.8rem; margin:0 0 18px; color:var(--acc); }
+  p, li { font-size:1.25rem; line-height:1.5; color:var(--tx); }
+  .mute { color:var(--mute); font-size:1rem; }
+  ul { margin:8px 0 0 22px; }
+  .bar { position:fixed; bottom:16px; right:24px; color:var(--mute); font-size:0.9rem; }
+  a { color:var(--acc); }
+  code { background:#243044; padding:2px 6px; border-radius:4px; }
+  .card { background:var(--card); padding:18px 22px; border-radius:12px; margin-top:14px; max-width:820px; }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <p class="mute">ICD · IFSC São José · 2026.2</p>
+  <h1>Classificador de Cogumelos</h1>
+  <p>Comestível vs venenoso com Machine Learning</p>
+  <p class="mute">João Pedro Callegaro Guimarães</p>
+</section>
+
+<section class="slide">
+  <h2>Problema</h2>
+  <ul>
+    <li>Classificar cogumelos: <b>comestível (e)</b> ou <b>venenoso (p)</b></li>
+    <li>Só atributos categóricos (odor, chapéu, habitat…)</li>
+    <li>Erro grave: chamar venenoso de comestível</li>
+    <li class="mute">Experimento acadêmico — não usar no mato</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Dados</h2>
+  <ul>
+    <li>UCI Mushroom — 8.124 amostras</li>
+    <li>22 atributos categóricos + classe</li>
+    <li>Classes ~50/50</li>
+    <li>Limpeza: <code>?</code> → desconhecido, remove <code>veil-type</code></li>
+    <li>Split 60 / 20 / 20 (treino / val / teste)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Abordagem</h2>
+  <ul>
+    <li>Dummy, Regressão Logística, Árvore, RF, SVM, KNN</li>
+    <li>Escolha pelo <b>F1 da classe venenoso</b> na validação</li>
+    <li>Empate → modelo mais simples</li>
+    <li>Teste só no final</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Resultados</h2>
+  <div class="card">
+    <p><b>Escolhido:</b> Regressão Logística</p>
+    <ul>
+      <li>Accuracy teste: <b>99,94%</b></li>
+      <li>Precision venenoso: <b>1,00</b></li>
+      <li>Recall venenoso: <b>99,87%</b></li>
+      <li>F1: <b>99,94%</b> (1 erro / 1625)</li>
+    </ul>
+  </div>
+  <p class="mute" style="margin-top:16px">Demo: abrir o Colab e mostrar os gráficos</p>
+</section>
+
+<section class="slide">
+  <h2>Ética e limitações</h2>
+  <ul>
+    <li>Base antiga / poucas espécies</li>
+    <li>Alto score ≠ segurança alimentar</li>
+    <li>Falso negativo é perigoso</li>
+    <li>Uso só educacional / acadêmico</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/ifsc-sj-projetos-ia/2026-2-classificador-cogumelos">GitHub</a></li>
+    <li><a href="https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing">Colab</a></li>
+  </ul>
+  <p style="margin-top:28px">Obrigado — perguntas?</p>
+</section>
+
+</div>
+<div class="bar"><span id="n">1</span> / <span id="t"></span> · ← → ou espaço</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;
+document.getElementById('t').textContent=slides.length;
+function show(k){slides[i].classList.remove('active');i=(k+slides.length)%slides.length;slides[i].classList.add('active');document.getElementById('n').textContent=i+1;}
+addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','PageDown'].includes(e.key)) show(i+1);
+  if(['ArrowLeft','PageUp'].includes(e.key)) show(i-1);
+});
+</script>
+</body>
+</html>

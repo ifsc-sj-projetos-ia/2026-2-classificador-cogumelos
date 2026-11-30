@@ -1,6 +1,6 @@
 # 2026-2-classificador-cogumelos
 
-[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/)
+[![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing)
 [![Licença MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Projeto final de **ICD — Introdução à Ciência de Dados** (IFSC São José, 2026.2).
@@ -12,6 +12,11 @@ Classificação binária: prever se um cogumelo é **comestível** (`e`) ou **ve
 - Compara técnicas vistas na disciplina: Dummy, Regressão Logística, Árvore, Random Forest, SVM e KNN
 
 > Experimento acadêmico com dataset público. Não use pra decidir se um cogumelo real é seguro pra comer.
+
+**Links**
+- Notebook no Colab: https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing
+- Roteiro da apresentação: [`apresentacao.md`](apresentacao.md)
+- Relatório: [`relatorio.md`](relatorio.md)
 
 ## Dataset
 
@@ -58,22 +63,22 @@ No **teste**: accuracy **99,94%**, precision **1,000**, recall venenoso **99,87%
 
 ![Matriz de confusão](results/03_matriz_teste.png)
 
-Métricas completas em [`results/metrics.json`](results/metrics.json). Texto técnico em [`relatorio.md`](relatorio.md).
+Métricas completas em [`results/metrics.json`](results/metrics.json).
 
 ## Como executar
 
-### Google Colab
+### Google Colab (mais fácil)
 
-1. Baixe [`notebooks/01_mushroom_classifier.ipynb`](notebooks/01_mushroom_classifier.ipynb)
-2. Colab → **Arquivo → Fazer upload de notebook**
-3. **Ambiente de execução → Executar tudo**
-4. As figuras e o `metrics.json` vão pra pasta `results/` (ou `../results` no Colab, conforme a célula)
+Abra o notebook pronto:  
+https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing  
+
+Ou baixe [`notebooks/01_mushroom_classifier.ipynb`](notebooks/01_mushroom_classifier.ipynb) e faça upload no Colab → **Executar tudo**.
 
 ### Local
 
 ```bash
-git clone <url-do-repo>
-cd 2026-2-mushroom-classifier
+git clone https://github.com/ifsc-sj-projetos-ia/2026-2-classificador-cogumelos.git
+cd 2026-2-classificador-cogumelos
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -85,7 +90,8 @@ jupyter notebook notebooks/01_mushroom_classifier.ipynb
 ```
 ├── notebooks/01_mushroom_classifier.ipynb
 ├── results/          # figuras + metrics.json
-├── scripts/          # utilitário pra regenerar o notebook
+├── scripts/
+├── apresentacao.md   # roteiro 10-15 min
 ├── relatorio.md
 ├── requirements.txt
 ├── LICENSE
@@ -94,4 +100,4 @@ jupyter notebook notebooks/01_mushroom_classifier.ipynb
 
 ## Autor
 
-Projeto acadêmico — disciplina ICD / ADS — IFSC Campus São José — 2026.2
+João Pedro Callegaro Guimarães — ICD / ADS — IFSC Campus São José — 2026.2

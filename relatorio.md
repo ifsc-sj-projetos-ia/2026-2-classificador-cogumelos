@@ -86,7 +86,20 @@ Os coeficientes de maior magnitude concentram categorias de `odor` e atributos d
 - Dataset antigo e “fácil”; desempenho alto não generaliza pra identificação no campo
 - One-hot aumenta bastante a dimensionalidade (centenas de colunas binárias)
 
-## 8. Conclusão
+## 8. Análise ética e cuidados de uso
+
+O sistema classifica atributos de um dataset histórico de laboratório. **Não deve ser usado para decidir se um cogumelo encontrado na natureza é seguro para consumo.** Erro de falso negativo (venenoso previsto como comestível) pode ter consequência grave; por isso o experimento prioriza recall/F1 da classe venenoso, mas isso não elimina o risco em cenário real.
+
+Pontos de atenção:
+- **Viés / cobertura dos dados:** a base cobre espécies específicas (*Agaricus* / *Lepiota*) descritas na documentação da UCI. Não representa todas as espécies nem condições de coleta no campo (iluminação, dano, estágio de crescimento).
+- **Rótulos e responsabilidade:** os rótulos vieram da base pública; o modelo só reproduz padrões estatísticos desses rótulos. Não há validação botânica independente neste projeto.
+- **Uso indevido:** publicar um score alto pode passar falsa segurança. O README e este relatório deixam explícito o caráter acadêmico.
+- **Privacidade:** não há dados pessoais; a base é pública (UCI).
+- **Transparência:** o código, as métricas e a escolha do modelo estão no repositório (MIT), para permitir auditoria e reprodução.
+
+Cuidados práticos: qualquer aplicação futura exigiria dados mais representativos, validação com especialista e, no mínimo, política de “na dúvida, classificar como risco” — o que este protótipo **não** implementa como produto.
+
+## 9. Conclusão
 
 O pipeline completo (limpeza → exploração → comparação de modelos da disciplina → avaliação no teste) funciona de ponta a ponta. O modelo recomendado neste experimento é a **Regressão Logística**, com F1 ≈ 0,999 no teste e recall de venenoso ≈ 0,999.
 
