@@ -34,12 +34,14 @@
   .slide {
     display: none;
     height: 100%;
-    padding: 44px 56px;
+    padding: 28px 40px 40px;
     flex-direction: column;
     justify-content: center;
-    max-width: 1040px;
+    max-width: 1200px;
+    width: 100%;
   }
   .slide.active { display: flex; }
+  .slide.viz { justify-content: flex-start; }
   .kicker {
     font-size: 0.88rem;
     letter-spacing: 0.04em;
@@ -103,21 +105,37 @@
   }
   .grid2 {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 16px;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 18px;
     align-items: start;
   }
   .grid2-equal { grid-template-columns: 1fr 1fr; }
+  .viz-stack { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+  .viz-top {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+    align-items: start;
+  }
   img.plot {
     width: 100%;
     border: 1px solid var(--line);
     background: #fff;
     display: block;
   }
+  img.plot-lg {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+    object-position: left center;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: block;
+  }
   .caption {
-    margin-top: 8px;
+    margin-top: 6px;
     color: var(--mute);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
   .split-bar {
     display: grid;
@@ -223,10 +241,10 @@
   <div class="note">Escopo acadêmico: protótipo de modelagem, não sistema de decisão alimentar.</div>
 </section>
 
-<section class="slide">
+<section class="slide viz">
   <h2>2. Dados e preparação</h2>
-  <div class="grid2">
-    <div>
+  <div class="viz-stack">
+    <div class="viz-top">
       <ul class="points">
         <li>UCI Mushroom · <b>8.124</b> amostras</li>
         <li>Missing <code>?</code> → categoria explícita</li>
@@ -234,23 +252,25 @@
         <li>One-Hot com <code>ColumnTransformer</code> + <code>Pipeline</code></li>
         <li>Split estratificado, <code>random_state=42</code></li>
       </ul>
-      <div class="split-bar" aria-hidden="true">
-        <span class="tr">60%</span>
-        <span class="va">20%</span>
-        <span class="te">20%</span>
-      </div>
-      <div class="nums">
-        <div class="card"><p class="label">Treino</p><strong>4.874</strong></div>
-        <div class="card"><p class="label">Validação</p><strong>1.625</strong></div>
-        <div class="card"><p class="label">Teste</p><strong>1.625</strong></div>
+      <div>
+        <div class="split-bar" aria-hidden="true">
+          <span class="tr">60%</span>
+          <span class="va">20%</span>
+          <span class="te">20%</span>
+        </div>
+        <div class="nums">
+          <div class="card"><p class="label">Treino</p><strong>4.874</strong></div>
+          <div class="card"><p class="label">Validação</p><strong>1.625</strong></div>
+          <div class="card"><p class="label">Teste</p><strong>1.625</strong></div>
+        </div>
+        <p class="hint">Objetivo: evitar leakage e manter proporção das classes.</p>
       </div>
     </div>
     <div>
-      <img class="plot" src="results/01_exploracao.png" alt="Exploração: classes e odor" />
+      <img class="plot-lg" src="results/01_exploracao.png" alt="Exploração: classes e odor" />
       <p class="caption">Exploração: distribuição das classes e odor × classe</p>
     </div>
   </div>
-  <p class="hint">Objetivo do split: evitar leakage e manter proporção das classes.</p>
 </section>
 
 <section class="slide">
@@ -265,61 +285,61 @@
   <div class="note">Ordem: treina todos no treino → compara na validação → escolhe → avalia só o vencedor no teste.</div>
 </section>
 
-<section class="slide">
+<section class="slide viz">
   <h2>4. Comparação na validação</h2>
-  <div class="grid2">
-    <div>
-      <img class="plot" src="results/02_validacao.png" alt="F1 na validação" />
-      <p class="caption">F1 da classe venenoso na validação</p>
+  <div class="viz-stack">
+    <div class="card" style="max-width:100%">
+      <p class="label">Leitura rápida</p>
+      <p style="margin:0;font-size:1.08rem">Dummy F1 = 0 · cinco modelos empatam em F1 = 1,0 · escolha por parcimônia → <b>Regressão Logística</b></p>
     </div>
-    <div class="card">
-      <p class="label">Leitura</p>
-      <ul class="points">
-        <li>Dummy: F1 = 0</li>
-        <li>5 modelos: F1 = 1,0</li>
-        <li>Empate no topo</li>
-        <li>Escolha por parcimônia → <b>Regressão Logística</b></li>
-      </ul>
+    <div>
+      <img class="plot-lg" src="results/02_validacao.png" alt="F1 na validação" />
+      <p class="caption">F1 da classe venenoso na validação</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide viz">
   <h2>5. Resultado no teste</h2>
-  <div class="grid2">
-    <div class="card">
-      <p class="label">Modelo final</p>
-      <h3>Regressão Logística</h3>
-      <ul class="metrics">
-        <li><span>Accuracy</span><b>0,9994</b></li>
-        <li><span>Precision (p)</span><b>1,0000</b></li>
-        <li><span>Recall (p)</span><b>0,9987</b></li>
-        <li><span>F1 (p)</span><b>0,9994</b></li>
-      </ul>
-      <p class="hint">1 erro em 1.625 amostras de teste</p>
+  <div class="viz-stack">
+    <div class="viz-top">
+      <div class="card">
+        <p class="label">Modelo final</p>
+        <h3>Regressão Logística</h3>
+        <ul class="metrics">
+          <li><span>Accuracy</span><b>0,9994</b></li>
+          <li><span>Precision (p)</span><b>1,0000</b></li>
+          <li><span>Recall (p)</span><b>0,9987</b></li>
+          <li><span>F1 (p)</span><b>0,9994</b></li>
+        </ul>
+        <p class="hint">1 erro em 1.625 amostras</p>
+      </div>
+      <div class="card">
+        <p class="label">Leitura</p>
+        <ul class="points">
+          <li>Holdout congelado</li>
+          <li>Precision 1,0 na classe venenoso</li>
+          <li>Quase zero falso negativo</li>
+        </ul>
+      </div>
     </div>
     <div>
-      <img class="plot" src="results/03_matriz_teste.png" alt="Matriz de confusão" />
+      <img class="plot-lg" src="results/03_matriz_teste.png" alt="Matriz de confusão" />
       <p class="caption">Matriz de confusão no holdout de teste</p>
     </div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide viz">
   <h2>6. O que o modelo usou</h2>
-  <div class="grid2">
-    <div>
-      <img class="plot" src="results/04_importancia.png" alt="Importância / coeficientes" />
-      <p class="caption">Magnitude dos coeficientes (após one-hot)</p>
-    </div>
-    <div class="card">
+  <div class="viz-stack">
+    <div class="card" style="max-width:100%">
       <p class="label">Interpretação</p>
-      <ul class="points">
-        <li>One-hot cria colunas 0/1</li>
-        <li>RL aprende um peso por coluna</li>
-        <li>Odor concentra sinal forte</li>
-        <li>Espaço quase linearmente separável</li>
-      </ul>
+      <p style="margin:0;font-size:1.08rem">One-hot → colunas 0/1 · RL aprende pesos · odor concentra sinal · espaço quase linearmente separável</p>
+    </div>
+    <div>
+      <img class="plot-lg" src="results/04_importancia.png" alt="Importância / coeficientes" />
+      <p class="caption">Magnitude dos coeficientes (após one-hot)</p>
     </div>
   </div>
 </section>
