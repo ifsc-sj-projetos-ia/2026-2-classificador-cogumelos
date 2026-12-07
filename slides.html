@@ -17,6 +17,9 @@
     --acc: #2f6b4f;
     --warn: #7a4a1e;
     --warn-bg: #f3e6d4;
+    --train: #2f6b4f;
+    --val: #c4a35a;
+    --test: #3d6e8c;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -31,73 +34,124 @@
   .slide {
     display: none;
     height: 100%;
-    padding: 48px 64px;
+    padding: 44px 56px;
     flex-direction: column;
     justify-content: center;
-    max-width: 980px;
+    max-width: 1040px;
   }
   .slide.active { display: flex; }
   .kicker {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--mute);
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     font-weight: 500;
   }
   h1 {
     font-family: "Libre Baskerville", Georgia, serif;
-    font-size: 2.5rem;
+    font-size: 2.4rem;
     line-height: 1.15;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
   }
   h2 {
     font-family: "Libre Baskerville", Georgia, serif;
-    font-size: 1.85rem;
-    margin: 0 0 18px;
+    font-size: 1.75rem;
+    margin: 0 0 16px;
     color: var(--acc);
   }
-  .lead { font-size: 1.25rem; margin: 0 0 8px; }
-  .author { color: var(--mute); margin-top: 24px; font-size: 1.02rem; }
-  ul {
+  .lead { font-size: 1.2rem; margin: 0 0 8px; }
+  .author { color: var(--mute); margin-top: 22px; font-size: 1rem; }
+  ul.points {
     margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 10px;
+    gap: 9px;
   }
-  li {
-    font-size: 1.12rem;
+  ul.points li {
+    font-size: 1.08rem;
     line-height: 1.4;
-    padding-left: 16px;
+    padding-left: 14px;
     border-left: 3px solid var(--acc);
   }
   .note {
-    margin-top: 22px;
-    padding: 12px 14px;
+    margin-top: 18px;
+    padding: 11px 13px;
     background: var(--warn-bg);
     border: 1px solid #e0c9a8;
     color: var(--warn);
-    font-size: 0.98rem;
-    max-width: 720px;
+    font-size: 0.95rem;
+    max-width: 760px;
   }
   .card {
     background: #fff;
     border: 1px solid var(--line);
-    padding: 18px 20px;
-    max-width: 720px;
+    padding: 16px 18px;
   }
   .card .label {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--mute);
     margin: 0 0 6px;
   }
   .card h3 {
-    margin: 0 0 12px;
-    font-size: 1.3rem;
+    margin: 0 0 10px;
+    font-size: 1.25rem;
     color: var(--acc);
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .grid2-equal { grid-template-columns: 1fr 1fr; }
+  img.plot {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    display: block;
+  }
+  .caption {
+    margin-top: 8px;
+    color: var(--mute);
+    font-size: 0.9rem;
+  }
+  .split-bar {
+    display: grid;
+    grid-template-columns: 60fr 20fr 20fr;
+    height: 42px;
+    width: 100%;
+    max-width: 720px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin: 10px 0 8px;
+  }
+  .split-bar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .split-bar .tr { background: var(--train); }
+  .split-bar .va { background: var(--val); color: #1c241c; }
+  .split-bar .te { background: var(--test); }
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 720px;
+    margin-top: 8px;
+  }
+  .nums .card strong {
+    display: block;
+    font-size: 1.45rem;
+    color: var(--ink);
+    margin-top: 2px;
   }
   .metrics {
     display: grid;
@@ -107,31 +161,22 @@
     list-style: none;
   }
   .metrics li {
-    border-left: none;
-    padding-left: 0;
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     display: flex;
     justify-content: space-between;
-    gap: 20px;
+    gap: 16px;
     border-bottom: 1px dashed var(--line);
-    padding-bottom: 7px;
+    padding-bottom: 6px;
   }
-  .metrics li:last-child { border-bottom: none; padding-bottom: 0; }
-  .grid2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    max-width: 860px;
-  }
-  .grid2 .card { max-width: none; }
-  .hint { margin-top: 16px; color: var(--mute); font-size: 0.98rem; }
+  .metrics li:last-child { border-bottom: none; }
+  .hint { margin-top: 12px; color: var(--mute); font-size: 0.95rem; }
   a { color: var(--acc); font-weight: 500; }
   .bar {
     position: fixed;
-    bottom: 18px;
-    right: 24px;
+    bottom: 16px;
+    right: 22px;
     color: var(--mute);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
   .top-line {
     position: fixed;
@@ -141,7 +186,7 @@
   }
   code {
     font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.92em;
+    font-size: 0.9em;
     background: #efeae0;
     padding: 1px 5px;
   }
@@ -160,100 +205,138 @@
 
 <section class="slide">
   <h2>1. Problema de ML</h2>
-  <ul>
-    <li><b>Tarefa:</b> classificação binária supervisionada</li>
-    <li><b>Alvo:</b> <code>class</code> → comestível (<code>e=0</code>) / venenoso (<code>p=1</code>)</li>
-    <li><b>Features:</b> 22 atributos 100% categóricos</li>
-    <li><b>Função de risco:</b> falso negativo (venenoso → comestível) é o erro crítico</li>
-  </ul>
+  <div class="grid2">
+    <ul class="points">
+      <li><b>Tarefa:</b> classificação binária supervisionada</li>
+      <li><b>Alvo:</b> <code>class</code> → comestível (<code>e=0</code>) / venenoso (<code>p=1</code>)</li>
+      <li><b>Features:</b> 22 atributos categóricos</li>
+      <li><b>Erro crítico:</b> falso negativo (venenoso → comestível)</li>
+    </ul>
+    <div class="card">
+      <p class="label">Ideia central</p>
+      <p style="margin:0;font-size:1.05rem;line-height:1.45">
+        O modelo aprende padrões nos atributos para estimar a classe.
+        A métrica de seleção prioriza a classe <b>venenoso</b>.
+      </p>
+    </div>
+  </div>
   <div class="note">Escopo acadêmico: protótipo de modelagem, não sistema de decisão alimentar.</div>
 </section>
 
 <section class="slide">
   <h2>2. Dados e preparação</h2>
-  <ul>
-    <li>Fonte: UCI Mushroom (8.124 linhas)</li>
-    <li>Missing codificado como <code>?</code> → categoria explícita</li>
-    <li>Remoção de <code>veil-type</code> (variância zero)</li>
-    <li>One-Hot Encoding via <code>ColumnTransformer</code> + <code>Pipeline</code></li>
-    <li>Split estratificado 60/20/20, <code>random_state=42</code></li>
-  </ul>
-  <p class="hint">Objetivo: evitar leakage e manter proporção de classes em treino/val/teste.</p>
+  <div class="grid2">
+    <div>
+      <ul class="points">
+        <li>UCI Mushroom · <b>8.124</b> amostras</li>
+        <li>Missing <code>?</code> → categoria explícita</li>
+        <li>Remove <code>veil-type</code> (variância zero)</li>
+        <li>One-Hot com <code>ColumnTransformer</code> + <code>Pipeline</code></li>
+        <li>Split estratificado, <code>random_state=42</code></li>
+      </ul>
+      <div class="split-bar" aria-hidden="true">
+        <span class="tr">60%</span>
+        <span class="va">20%</span>
+        <span class="te">20%</span>
+      </div>
+      <div class="nums">
+        <div class="card"><p class="label">Treino</p><strong>4.874</strong></div>
+        <div class="card"><p class="label">Validação</p><strong>1.625</strong></div>
+        <div class="card"><p class="label">Teste</p><strong>1.625</strong></div>
+      </div>
+    </div>
+    <div>
+      <img class="plot" src="results/01_exploracao.png" alt="Exploração: classes e odor" />
+      <p class="caption">Exploração: distribuição das classes e odor × classe</p>
+    </div>
+  </div>
+  <p class="hint">Objetivo do split: evitar leakage e manter proporção das classes.</p>
 </section>
 
 <section class="slide">
   <h2>3. Protocolo experimental</h2>
-  <ul>
-    <li>Baseline: <b>DummyClassifier</b> (most_frequent)</li>
-    <li>Candidatos: Logistic Regression, Decision Tree, Random Forest, SVM linear, KNN</li>
-    <li>Seleção: maior <b>F1 da classe positiva (venenoso)</b> na validação</li>
-    <li>Desempate: menor complexidade indutiva (modelo mais simples)</li>
-    <li>Holdout de teste <b>congelado</b> até a escolha final</li>
+  <ul class="points">
+    <li><b>Baseline:</b> DummyClassifier (chute da classe majoritária)</li>
+    <li><b>Candidatos:</b> Logistic Regression, Decision Tree, Random Forest, SVM linear, KNN</li>
+    <li><b>Seleção:</b> maior F1 da classe venenoso na validação</li>
+    <li><b>Desempate:</b> menor complexidade (parcimônia)</li>
+    <li><b>Teste:</b> holdout congelado até a escolha final</li>
   </ul>
+  <div class="note">Ordem: treina todos no treino → compara na validação → escolhe → avalia só o vencedor no teste.</div>
 </section>
 
 <section class="slide">
-  <h2>4. Por que esses modelos?</h2>
+  <h2>4. Comparação na validação</h2>
+  <div class="grid2">
+    <div>
+      <img class="plot" src="results/02_validacao.png" alt="F1 na validação" />
+      <p class="caption">F1 da classe venenoso na validação</p>
+    </div>
+    <div class="card">
+      <p class="label">Leitura</p>
+      <ul class="points">
+        <li>Dummy: F1 = 0</li>
+        <li>5 modelos: F1 = 1,0</li>
+        <li>Empate no topo</li>
+        <li>Escolha por parcimônia → <b>Regressão Logística</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>5. Resultado no teste</h2>
   <div class="grid2">
     <div class="card">
-      <p class="label">Bias / estrutura</p>
-      <ul>
-        <li>LR: separação linear em espaço one-hot</li>
-        <li>Árvore/RF: partições não lineares</li>
-        <li>SVM: margem máxima</li>
-        <li>KNN: aprendizado baseado em instâncias</li>
+      <p class="label">Modelo final</p>
+      <h3>Regressão Logística</h3>
+      <ul class="metrics">
+        <li><span>Accuracy</span><b>0,9994</b></li>
+        <li><span>Precision (p)</span><b>1,0000</b></li>
+        <li><span>Recall (p)</span><b>0,9987</b></li>
+        <li><span>F1 (p)</span><b>0,9994</b></li>
       </ul>
+      <p class="hint">1 erro em 1.625 amostras de teste</p>
+    </div>
+    <div>
+      <img class="plot" src="results/03_matriz_teste.png" alt="Matriz de confusão" />
+      <p class="caption">Matriz de confusão no holdout de teste</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>6. O que o modelo usou</h2>
+  <div class="grid2">
+    <div>
+      <img class="plot" src="results/04_importancia.png" alt="Importância / coeficientes" />
+      <p class="caption">Magnitude dos coeficientes (após one-hot)</p>
     </div>
     <div class="card">
-      <p class="label">Pergunta científica</p>
-      <ul>
-        <li>O problema é linearmente separável?</li>
-        <li>Ensemble agrega ganho real?</li>
-        <li>Complexidade extra se justifica?</li>
+      <p class="label">Interpretação</p>
+      <ul class="points">
+        <li>One-hot cria colunas 0/1</li>
+        <li>RL aprende um peso por coluna</li>
+        <li>Odor concentra sinal forte</li>
+        <li>Espaço quase linearmente separável</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <h2>5. Resultados</h2>
-  <div class="card">
-    <p class="label">Selecionado na validação</p>
-    <h3>Regressão Logística</h3>
-    <ul class="metrics">
-      <li><span>Accuracy (teste)</span><b>0,9994</b></li>
-      <li><span>Precision (p)</span><b>1,0000</b></li>
-      <li><span>Recall (p)</span><b>0,9987</b></li>
-      <li><span>F1 (p)</span><b>0,9994</b></li>
-    </ul>
-  </div>
-  <p class="hint">5 modelos empataram com F1=1,0 na validação. Dummy F1=0. Escolha por parcimônia.</p>
-</section>
-
-<section class="slide">
-  <h2>6. Leitura crítica</h2>
-  <ul>
-    <li>Após one-hot, o espaço fica quase linearmente separável</li>
-    <li>Alta performance ≠ problema “fácil na vida real”</li>
-    <li>Odor concentra sinal discriminativo forte</li>
-    <li>Modelo mais complexo não melhorou o F1 de validação</li>
-    <li>Métrica alinhada ao custo do erro (classe venenoso)</li>
-  </ul>
-</section>
-
-<section class="slide">
-  <h2>7. Ética, limites e próximos passos</h2>
-  <ul>
-    <li>Dataset histórico / cobertura limitada de espécies</li>
-    <li>Risco de falsa segurança se usado fora do laboratório</li>
-    <li>Reprodutibilidade: seed fixa, pipeline, métricas versionadas</li>
-    <li>Próximo: CV k-fold, calibração de probabilidade, dataset mais difícil</li>
+  <h2>7. Limites e ética</h2>
+  <ul class="points">
+    <li>Benchmark clássico: performance alta é esperada</li>
+    <li>Não generaliza para identificação no campo</li>
+    <li>Falso negativo continua sendo o risco crítico</li>
+    <li>Próximos passos: CV k-fold, calibração, base mais difícil</li>
   </ul>
 </section>
 
 <section class="slide">
   <h2>Encerramento</h2>
-  <ul>
+  <ul class="points">
     <li><a href="https://github.com/ifsc-sj-projetos-ia/2026-2-classificador-cogumelos">GitHub</a></li>
     <li><a href="https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing">Colab</a></li>
   </ul>
