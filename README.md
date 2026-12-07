@@ -14,6 +14,7 @@ Classificação binária: prever se um cogumelo é **comestível** (`e`) ou **ve
 > Experimento acadêmico com dataset público. Não use pra decidir se um cogumelo real é seguro pra comer.
 
 **Links**
+- Slides da apresentação: [`slides.html`](slides.html)
 - Notebook no Colab: https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing
 - Relatório: [`relatorio.md`](relatorio.md)
 

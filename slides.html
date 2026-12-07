@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Classificador de Cogumelos — ICD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --bg2: #ebe6db;
+    --ink: #1c241c;
+    --mute: #5c675c;
+    --line: #cfc8b8;
+    --acc: #2f6b4f;
+    --acc-soft: #e2eee7;
+    --warn: #7a4a1e;
+    --warn-bg: #f3e6d4;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background:
+      radial-gradient(ellipse at top left, #fffdf8 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg), var(--bg2));
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  .deck { height: 100%; }
+  .slide {
+    display: none;
+    height: 100%;
+    padding: 56px 72px;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 980px;
+  }
+  .slide.active { display: flex; }
+  .kicker {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin: 0 0 14px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 2.7rem;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+  h2 {
+    font-family: "Libre Baskerville", Georgia, serif;
+    font-size: 2rem;
+    margin: 0 0 22px;
+    color: var(--acc);
+    font-weight: 700;
+  }
+  .lead { font-size: 1.35rem; margin: 0 0 10px; }
+  .author { color: var(--mute); margin-top: 28px; font-size: 1.05rem; }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  li {
+    font-size: 1.28rem;
+    line-height: 1.45;
+    padding-left: 18px;
+    border-left: 3px solid var(--acc);
+  }
+  .note {
+    margin-top: 28px;
+    padding: 14px 16px;
+    background: var(--warn-bg);
+    border: 1px solid #e0c9a8;
+    color: var(--warn);
+    font-size: 1.05rem;
+    max-width: 640px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 22px 24px;
+    max-width: 640px;
+  }
+  .card .label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--mute);
+    margin: 0 0 8px;
+  }
+  .card h3 {
+    margin: 0 0 14px;
+    font-size: 1.45rem;
+    color: var(--acc);
+  }
+  .metrics {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .metrics li {
+    border-left: none;
+    padding-left: 0;
+    font-size: 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 8px;
+  }
+  .metrics li:last-child { border-bottom: none; padding-bottom: 0; }
+  .metrics b { color: var(--ink); }
+  .hint { margin-top: 20px; color: var(--mute); font-size: 1.05rem; }
+  a { color: var(--acc); font-weight: 500; }
+  .bar {
+    position: fixed;
+    bottom: 18px;
+    right: 24px;
+    color: var(--mute);
+    font-size: 0.9rem;
+  }
+  .top-line {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--acc);
+  }
+</style>
+</head>
+<body>
+<div class="top-line"></div>
+<div class="deck">
+
+<section class="slide active">
+  <p class="kicker">ICD · IFSC São José · 2026.2</p>
+  <h1>Classificador de Cogumelos</h1>
+  <p class="lead">Comestível ou venenoso, com Machine Learning</p>
+  <p class="author">João Pedro Callegaro Guimarães</p>
+</section>
+
+<section class="slide">
+  <h2>Problema</h2>
+  <ul>
+    <li>Classificar cogumelos: <b>comestível (e)</b> ou <b>venenoso (p)</b></li>
+    <li>Entrada: atributos categóricos (odor, chapéu, habitat…)</li>
+    <li>Erro mais grave: chamar venenoso de comestível</li>
+  </ul>
+  <div class="note">Aviso: experimento acadêmico. Não usar para identificar cogumelo na natureza.</div>
+</section>
+
+<section class="slide">
+  <h2>Dados</h2>
+  <ul>
+    <li>UCI Mushroom — 8.124 amostras</li>
+    <li>22 atributos categóricos + classe</li>
+    <li>Classes equilibradas (~50/50)</li>
+    <li>Limpeza: <b>?</b> → desconhecido; remove <b>veil-type</b></li>
+    <li>Split 60 / 20 / 20 (treino / validação / teste)</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Abordagem</h2>
+  <ul>
+    <li>Modelos: Dummy, Regressão Logística, Árvore, RF, SVM, KNN</li>
+    <li>Critério: <b>F1 da classe venenoso</b> na validação</li>
+    <li>Empate → fica o modelo mais simples</li>
+    <li>Teste só no final, com o modelo escolhido</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Resultados</h2>
+  <div class="card">
+    <p class="label">Modelo escolhido</p>
+    <h3>Regressão Logística</h3>
+    <ul class="metrics">
+      <li><span>Accuracy (teste)</span><b>99,94%</b></li>
+      <li><span>Precision (venenoso)</span><b>1,00</b></li>
+      <li><span>Recall (venenoso)</span><b>99,87%</b></li>
+      <li><span>F1</span><b>99,94%</b></li>
+    </ul>
+  </div>
+  <p class="hint">1 erro em 1625 amostras · Demo no Colab</p>
+</section>
+
+<section class="slide">
+  <h2>Ética e limitações</h2>
+  <ul>
+    <li>Base antiga e com poucas espécies</li>
+    <li>Métrica alta ≠ segurança alimentar</li>
+    <li>Falso negativo é o risco crítico</li>
+    <li>Uso apenas educacional / acadêmico</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/ifsc-sj-projetos-ia/2026-2-classificador-cogumelos">GitHub do projeto</a></li>
+    <li><a href="https://colab.research.google.com/drive/1tzdU5cA7oU-RHvO2LIfpQ8EIyr6yoThm?usp=sharing">Notebook no Colab</a></li>
+  </ul>
+  <p class="lead" style="margin-top:36px">Obrigado. Perguntas?</p>
+</section>
+
+</div>
+<div class="bar"><span id="n">1</span> / <span id="t"></span> · setas ou espaço</div>
+<script>
+const slides = [...document.querySelectorAll(".slide")];
+let i = 0;
+document.getElementById("t").textContent = slides.length;
+function show(k) {
+  slides[i].classList.remove("active");
+  i = (k + slides.length) % slides.length;
+  slides[i].classList.add("active");
+  document.getElementById("n").textContent = i + 1;
+}
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1);
+  if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+});
+</script>
+</body>
+</html>
